@@ -1,0 +1,93 @@
+[project]
+site_name = "Normativa de ciberseguridad (5026 · CE CIBER)"
+site_description = "Apuntes, guía didáctica, boletines y recursos del módulo Normativa de ciberseguridad (5026 · CE Ciberseguridad en Entornos de las TI)."
+site_author = "Miguel Ángel Tomás Amat"
+site_url = "https://migueltomasamat.github.io/materiales-cib-norm/"
+repo_url = "https://github.com/migueltomasamat/materiales-cib-norm"
+repo_name = "migueltomasamat/materiales-cib-norm"
+copyright = "Copyright &copy; 2026 Miguel Ángel Tomás Amat · IES Poeta Paco Mollà · v1.0.0"
+
+extra_css = [
+  "stylesheets/extra.css",
+]
+
+extra_javascript = [
+  "javascripts/toc-toggle.js",
+  "javascripts/criterios-filter.js",
+  "javascripts/anatomy-embed.js",
+  "javascripts/pdf-export.js",
+]
+
+nav = [
+  { "Inicio" = "index.md" },
+  { "Guía del módulo" = "guia/index.md" },
+  { "Temario" = [
+    { "Resumen del temario" = "temario/index.md" },
+    { "UD1 · Fundamentos del cumplimiento normativo y buen gobierno" = "temario/ud01/index.md" },
+    { "UD2 · Diseño de sistemas de cumplimiento (ISO 37301 e ISO 31000)" = "temario/ud02/index.md" },
+    { "UD3 · Responsabilidad penal empresarial, UNE 19601 e ISO 37001" = "temario/ud03/index.md" },
+    { "UD4 · Protección de datos (RGPD / LOPDGDD) y privacidad desde el diseño" = "temario/ud04/index.md" },
+    { "UD5 · Vigilancia jurídica y adaptación continua en ciberseguridad" = "temario/ud05/index.md" },
+  ] },
+  { "Boletines" = [
+    { "Índice de boletines" = "ejercicios/index.md" },
+    { "Boletín UD1" = "ejercicios/ud01.md" },
+    { "Boletín UD2" = "ejercicios/ud02.md" },
+    { "Boletín UD3" = "ejercicios/ud03.md" },
+    { "Boletín UD4" = "ejercicios/ud04.md" },
+    { "Boletín UD5" = "ejercicios/ud05.md" },
+  ] },
+  { "Recursos" = [
+    { "Índice de recursos" = "recursos/index.md" },
+    { "Manuales prácticos" = "recursos/manuales/index.md" },
+    { "Bibliografía" = "recursos/bibliografia/index.md" },
+    { "Vídeos explicativos" = "recursos/videos.md" },
+    { "Referencias oficiales" = "recursos/referencias.md" },
+    { "Enlaces de interés" = "recursos/enlaces.md" },
+  ] },
+  { "Versiones" = "versiones.md" },
+]
+
+[project.theme]
+language = "es"
+features = [
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.indexes",
+  "search.suggest",
+  "search.highlight",
+  "content.code.copy",
+  "content.tabs.link",
+]
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "indigo"
+accent = "blue"
+toggle.icon = "lucide/moon"
+toggle.name = "Cambiar a modo oscuro"
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "indigo"
+accent = "light-blue"
+toggle.icon = "lucide/sun"
+toggle.name = "Cambiar a modo claro"
+
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.def_list]
+[project.markdown_extensions.md_in_html]
+[project.markdown_extensions.tables]
+[project.markdown_extensions.toc]
+permalink = true
+[project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.pymdownx.highlight]
+anchor_linenums = true
+[project.markdown_extensions.pymdownx.inlinehilite]
+[project.markdown_extensions.pymdownx.snippets]
+[project.markdown_extensions.pymdownx.superfences]
+[project.markdown_extensions.pymdownx.tabbed]
+alternate_style = true
+[project.markdown_extensions.pymdownx.tasklist]
+custom_checkbox = true

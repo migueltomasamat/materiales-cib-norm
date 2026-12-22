@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mapeo de riesgos penales tecnológicos a controles verificables</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f8fafc; --card: #ffffff; --border: #cbd5e1;
+    --ink: #0f172a; --muted: #475569; --accent: #2563eb; --accent-soft: #dbeafe;
+    --accent-fg: #ffffff; --code-bg: #0f172a; --code-fg: #e2e8f0;
+    --ok-bg: #dcfce7; --ok-bd: #16a34a; --ok-fg: #14532d;
+  }
+  [data-theme="dark"] {
+    --bg: #111827; --surface: #1f2937; --card: #1e293b; --border: #334155;
+    --ink: #f1f5f9; --muted: #94a3b8; --accent: #60a5fa; --accent-soft: #1e3a5f;
+    --accent-fg: #0b1120; --code-bg: #0b1120; --code-fg: #e2e8f0;
+    --ok-bg: #4ade80; --ok-bd: #22c55e; --ok-fg: #052e16;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  .wrap { border: 1px solid var(--border); border-radius: 14px; background: var(--bg); overflow: hidden; }
+  .header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .title-box { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em; white-space: nowrap; }
+  h1 { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn { border: 1px solid var(--border); background: var(--card); color: var(--ink); border-radius: 8px; padding: 6px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+  .btn-play { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-fg); }
+  .btn-play.playing { background: var(--ok-bd); color: var(--ok-fg); }
+  .body { padding: 14px 16px; display: grid; gap: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 740px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .card { border: 1.5px solid var(--accent); border-radius: 10px; padding: 10px 11px; background: var(--card); display: flex; flex-direction: column; gap: 5px; }
+  .card-k { font-size: 10px; font-weight: 800; letter-spacing: .05em; color: var(--accent); text-transform: uppercase; }
+  .card-t { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .card-d { font-size: 12px; color: var(--muted); line-height: 1.4; flex: 1; }
+  .card-tag { align-self: flex-start; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+  .bottom { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; align-items: stretch; }
+  @media (max-width: 720px) { .bottom { grid-template-columns: 1fr; } }
+  pre { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--code-bg); color: var(--code-fg); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.5; overflow-x: auto; white-space: pre-wrap; word-break: break-word; border: 1px solid var(--border); }
+  .notes-box { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
+  .pill { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .note { font-size: 12.5px; line-height: 1.45; color: var(--ink); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+  .footer { display: block; padding: 10px 16px; border-top: 1px solid var(--border); background: var(--surface); font-size: 12.5px; color: var(--ink); }
+  .footer strong { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap" id="root">
+  <div class="header">
+    <div class="title-box">
+      <span class="badge">FIG. 3.2</span>
+      <h1>Mapeo de riesgos penales tecnológicos a controles verificables</h1>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn btn-play" id="playBtn" aria-pressed="false">&#9654; Play</button>
+      <button type="button" class="btn active" data-step="0">1. Riesgos Penales en Empresas TI</button>
+      <button type="button" class="btn" data-step="1">2. Cultura Ética Antisoborno</button>
+    </div>
+  </div>
+  <div class="body">
+    <div class="cards" id="cards"></div>
+    <div class="bottom">
+      <pre id="code"></pre>
+      <div class="notes-box">
+        <span class="pill" id="pill"></span>
+        <div id="notes" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer" id="footer"></div>
+</div>
+<script>
+const FIG_ID = "5026-ud03-controles-penales-antisoborno";
+const STEPS = [{"cards": [{"k": "LICENCIAS", "t": "Art. 270 CP (Propiedad Int.)", "d": "Uso de software pirateado o violación de licencias copyleft (GPL) en productos.", "tag": "Auditoría SBOM"}, {"k": "SECRETOS", "t": "Art. 278 CP (Espionaje ind.)", "d": "Robo de código fuente o bases de datos de competidores/clientes.", "tag": "DLP + NDA"}, {"k": "INTRUSIÓN", "t": "Art. 197 bis / 264 CP", "d": "Pruebas técnicas sin contrato de alcance o sabotaje de sistemas.", "tag": "RoE firmado"}, {"k": "ESTAFA / DATOS", "t": "Art. 248 / 197 CP", "d": "Manipulación fraudulenta o comercialización ilícita de datos personales.", "tag": "Logs + Control"}], "code": "# Controles técnicos preventivos en empresas de desarrollo\n- Escaneo automatizado de licencias open-source (SBOM) en CI/CD\n- Registro de autorización escrita antes de cualquier auditoría ofensiva\n- Prevención de fuga de datos (DLP) y trazabilidad de accesos en Git", "pill": "Los delitos informáticos pueden prevenirse con controles técnicos en el ciclo de desarrollo", "notes": ["Auditar dependencias open-source (SBOM) evita conflictos graves de propiedad intelectual.", "Conserva trazabilidad inmutable de quién accede a repositorios y datos confidenciales."], "caption": "1. Prevención penal TI: control de licencias, secretos empresariales y autorizaciones."}, {"cards": [{"k": "COMPROMISO", "t": "Tolerancia cero al soborno", "d": "Declaración pública de la dirección aplicable a empleados y socios.", "tag": "CE3d"}, {"k": "CONFLICTOS", "t": "Declaración anual intereses", "d": "Detecta vínculos familiares o económicos en adjudicaciones.", "tag": "Transparencia"}, {"k": "AUDITORÍA", "t": "Revisión gastos y compras", "d": "Muestreo periódico de facturas de consultoría, viajes y comisiones.", "tag": "Control financiero"}, {"k": "MEJORA", "t": "Investigación independiente", "d": "Procedimiento reglado ante cualquier denuncia recibida en el canal.", "tag": "Garantía"}], "code": "# Regla de oro en compras y licitaciones\nNingún proveedor se adjudica sin comparativa documentada (>= 3 ofertas)\ny validación independiente cuando supera el umbral definido.", "pill": "Transparencia financiera y controles de compras bloquean el soborno", "notes": ["Forma específicamente a perfiles comerciales y directivos que interactúan con administraciones públicas.", "Protege la confidencialidad e indemnidad del informante de buena fe."], "caption": "2. Integridad corporativa: declaración de conflictos, control de compras e investigación imparcial."}];
+let current = 0;
+let timer = null;
+const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function escapeHtml(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function render(idx) {
+  current = idx;
+  const s = STEPS[idx];
+  document.getElementById("cards").innerHTML = s.cards.map(c =>
+    `<div class="card"><div class="card-k">${escapeHtml(c.k)}</div><div class="card-t">${escapeHtml(c.t)}</div><div class="card-d">${escapeHtml(c.d)}</div><span class="card-tag">${escapeHtml(c.tag)}</span></div>`
+  ).join("");
+  document.getElementById("code").textContent = s.code;
+  document.getElementById("pill").textContent = s.pill;
+  document.getElementById("notes").innerHTML = s.notes.map(n => `<div class="note">${escapeHtml(n)}</div>`).join("");
+  const parts = s.caption.split(":");
+  document.getElementById("footer").innerHTML = parts.length > 1
+    ? `<strong>${escapeHtml(parts[0])}:</strong>${escapeHtml(parts.slice(1).join(":"))}`
+    : escapeHtml(s.caption);
+  document.querySelectorAll("[data-step]").forEach(b => b.classList.toggle("active", Number(b.dataset.step) === idx));
+  notifyResize();
+}
+function stopPlay() {
+  if (timer) { clearInterval(timer); timer = null; }
+  const pb = document.getElementById("playBtn");
+  pb.classList.remove("playing"); pb.setAttribute("aria-pressed", "false"); pb.innerHTML = "&#9654; Play";
+}
+document.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => { stopPlay(); render(Number(b.dataset.step)); }));
+document.getElementById("playBtn").addEventListener("click", () => {
+  if (timer) { stopPlay(); return; }
+  const pb = document.getElementById("playBtn");
+  pb.classList.add("playing"); pb.setAttribute("aria-pressed", "true"); pb.innerHTML = "&#10074;&#10074; Pausa";
+  if (prefersReduced) { render((current + 1) % STEPS.length); stopPlay(); return; }
+  timer = setInterval(() => render((current + 1) % STEPS.length), 2000);
+});
+function notifyResize() {
+  const h = Math.ceil(document.getElementById("root").getBoundingClientRect().height) + 4;
+  window.parent.postMessage({ type: "anatomy-resize", id: FIG_ID, height: h }, "*");
+}
+window.addEventListener("message", (ev) => {
+  if (ev.data && ev.data.type === "anatomy-theme") {
+    document.documentElement.setAttribute("data-theme", ev.data.theme === "dark" ? "dark" : "light");
+    notifyResize();
+  }
+});
+if (typeof ResizeObserver !== "undefined") new ResizeObserver(notifyResize).observe(document.getElementById("root"));
+render(0);
+</script>
+</body>
+</html>
